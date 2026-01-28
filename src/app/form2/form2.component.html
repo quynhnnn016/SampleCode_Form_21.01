@@ -1,0 +1,72 @@
+<div class="container-fluid">
+  <form [formGroup]="regForm">
+    <h3 class="text-center">{{ "Đăng ký khóa học" | uppercase }}</h3>
+    <div class="mb-3">
+      <label for="name">Tên:</label>
+      <input
+        type="text"
+        id="name"
+        class="form-control"
+        placeholder="Nhập tên "
+        formControlName="name"
+        [class.is-invalid]="name.invalid && regForm.controls['name'].touched"
+      />
+      <div *ngIf="name.invalid && regForm.controls['name'].touched">
+        <small *ngIf="name.errors?.['required']" class="text-danger"
+          >Tên không được để trống</small
+        >
+        <small *ngIf="name.errors?.['minlength']" class="text-danger"
+          >Tên phải tồn tại ít nhất 3 ký tự</small
+        >
+        <small *ngIf="name.errors?.['nameNotMatch']" class="text-danger"
+          >Tên không được chứa ký tự đặc biệt</small
+        >
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="email">Email:</label>
+      <input
+        type="text"
+        id="email"
+        class="form-control"
+        placeholder="example@gmail.com"
+        formControlName="email"
+      />
+    </div>
+    <div class="mb-3">
+      <label for="password">Mật khẩu:</label>
+      <input
+        type="password"
+        id="password"
+        class="form-control"
+        formControlName="password"
+      />
+    </div>
+    <div class="mb-3">
+      <label for="retype_password">Nhập lại mật khẩu:</label>
+      <input
+        type="password"
+        id="retype_password"
+        class="form-control"
+        formControlName="confirmPass"
+        [class.is-invalid]="regForm.errors?.['misMatch']"
+      />
+      <small class="text-danger" *ngIf="regForm.errors?.['misMatch']"
+        >Mật khẩu không trùng khớp</small
+      >
+    </div>
+    <div class="mb-3 text-end">
+      <button class="btn btn-primary" type="submit">Đăng ký</button>
+      <button
+        class="btn btn-secondary ms-2"
+        type="button"
+        (click)="setDefaultValues()"
+      >
+        Default values
+      </button>
+    </div>
+  </form>
+  <div>
+    {{ regForm.value | json }}
+  </div>
+</div>
